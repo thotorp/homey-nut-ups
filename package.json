@@ -1,0 +1,13 @@
+{
+  "name": "com.thomastorp.nut-ups",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UPS monitoring for Homey Pro over the Network UPS Tools protocol",
+  "main": "app.js",
+  "scripts": {
+    "test": "node --test test/nut-client.test.js test/ups-mapping.test.js"
+  },
+  "author": "Thomas Torp",
+  "license": "MIT",
+  "dependencies": {}
+}

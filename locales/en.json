@@ -1,0 +1,17 @@
+{
+  "pair": {
+    "host": "NUT server address",
+    "port": "Port",
+    "username": "Username",
+    "password": "Password",
+    "connect": "Connect",
+    "missing_host": "Enter the address of the NUT server.",
+    "no_ups": "The server did not report any UPS.",
+    "synology_hint": "On Synology: enable \"Network UPS server\" under Hardware & Power → UPS, and add Homey's IP to the permitted list. The built-in account is monuser / secret."
+  },
+  "error": {
+    "outlet_disabled": "Outlet switching is turned off. Enable it in the device settings first — it cuts power to whatever is plugged into that outlet.",
+    "access_denied": "The NUT account is read-only. Synology's monuser cannot run commands; a server-side account with command rights is required.",
+    "nut_code": "The UPS server replied: {{code}}"
+  }
+}

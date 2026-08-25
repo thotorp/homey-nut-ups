@@ -1,0 +1,6 @@
+{
+  "1.0.0": {
+    "en": "First release. Reads a UPS through any Network UPS Tools server and graphs every reading it reports - voltage in and out, frequency, load, power factor, efficiency and battery runtime, which is shown in minutes rather than raw seconds. Flow cards fire the moment mains power is lost, when it returns, and when the UPS asks for a new battery. Switchable outlet groups, such as Eaton's PowerShare, can be controlled from a Flow once enabled in the device settings.",
+    "no": "Første utgave. Leser en UPS via en hvilken som helst Network UPS Tools-server og lager graf av alt den rapporterer - spenning inn og ut, frekvens, last, effektfaktor, virkningsgrad og gjenværende driftstid, som vises i minutter framfor rå sekunder. Flowkort utløses i det øyeblikket nettstrømmen forsvinner, når den er tilbake, og når UPS-en ber om nytt batteri. Brytbare uttaksgrupper, som Eatons PowerShare, kan styres fra en Flow når det er slått på i enhetsinnstillingene."
+  }
+}

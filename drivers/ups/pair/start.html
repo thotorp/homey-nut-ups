@@ -1,0 +1,73 @@
+<!--
+  Egen paringsvisning. Homey injiserer homey.js selv - den skal ikke legges
+  inn her, og det finnes ingen onHomeyReady a vente pa.
+
+  Alt er pakket i en IIFE fordi paringsvisninger deler JavaScript-skop:
+  et toppnivas const med samme navn i to visninger dreper begge stille.
+-->
+<style>
+  .felt { margin-bottom: 12px; }
+  .felt label { display: block; margin-bottom: 4px; font-size: 13px; opacity: .75; }
+  .felt input { width: 100%; box-sizing: border-box; padding: 8px; }
+  .hint { font-size: 12px; opacity: .6; margin-top: -6px; margin-bottom: 12px; }
+  .feil { color: #d33; font-size: 13px; margin: 8px 0; min-height: 18px; }
+</style>
+
+<div class="felt">
+  <label data-i18n="pair.host">NUT server address</label>
+  <input id="host" type="text" placeholder="192.168.1.10">
+</div>
+<div class="felt">
+  <label data-i18n="pair.port">Port</label>
+  <input id="port" type="number" value="3493">
+</div>
+<div class="felt">
+  <label data-i18n="pair.username">Username</label>
+  <input id="username" type="text" value="monuser">
+</div>
+<div class="felt">
+  <label data-i18n="pair.password">Password</label>
+  <input id="password" type="password" value="secret">
+</div>
+<p class="hint" data-i18n="pair.synology_hint">
+  On Synology, enable "Network UPS server" and add Homey's IP to the permitted list.
+</p>
+
+<div class="feil" id="feil"></div>
+<button id="koble" class="homey-button-primary-full" data-i18n="pair.connect">Connect</button>
+
+<script type="text/javascript">
+  (function () {
+    var knapp = document.getElementById('koble');
+    var feil = document.getElementById('feil');
+
+    function verdi(id) { return document.getElementById(id).value; }
+
+    knapp.addEventListener('click', function () {
+      feil.textContent = '';
+      knapp.disabled = true;
+
+      Homey.emit('probe', {
+        host: verdi('host'),
+        port: verdi('port'),
+        username: verdi('username'),
+        password: verdi('password')
+      }).then(function (enheter) {
+        if (!enheter || enheter.length === 0) {
+          feil.textContent = Homey.__('pair.no_ups');
+          knapp.disabled = false;
+          return;
+        }
+        // Legger til alle UPS-er serveren kjenner. De fleste har en.
+        var kjede = Promise.resolve();
+        enheter.forEach(function (e) {
+          kjede = kjede.then(function () { return Homey.createDevice(e); });
+        });
+        return kjede.then(function () { Homey.done(); });
+      }).catch(function (err) {
+        feil.textContent = (err && err.message) ? err.message : String(err);
+        knapp.disabled = false;
+      });
+    });
+  })();
+</script>

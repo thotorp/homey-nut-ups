@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- Timeglass: gjenvaerende driftstid. Eksplisitt fill pa hver bane: en ugyldig eller
+       manglende fill gir blankt ikon i iPhone-appen selv om
+       nettleseren rendrer det fint. -->
+  <path fill="#000000" fill-rule="evenodd" d="M26,12 h48 v10 h-6 l-14,26 l14,26 h6 v10 h-48 v-10 h6 l14,-26 l-14,-26 h-6 Z M40,24 h20 l-10,18 Z"/>
+</svg>

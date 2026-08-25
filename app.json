@@ -1,0 +1,580 @@
+{
+  "id": "com.thomastorp.nut-ups",
+  "version": "1.0.0",
+  "compatibility": ">=12.2.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "UPS (NUT)",
+    "no": "UPS (NUT)"
+  },
+  "description": {
+    "en": "Monitor a UPS through a Network UPS Tools server, with every reading graphed.",
+    "no": "Overvåk en UPS via en Network UPS Tools-server, med graf på hver eneste måling."
+  },
+  "category": [
+    "energy"
+  ],
+  "tags": {
+    "en": [
+      "ups",
+      "nut",
+      "battery",
+      "power",
+      "outage",
+      "eaton",
+      "apc",
+      "synology"
+    ],
+    "no": [
+      "ups",
+      "nut",
+      "batteri",
+      "strøm",
+      "strømbrudd",
+      "eaton",
+      "apc",
+      "synology"
+    ]
+  },
+  "brandColor": "#1F6FB2",
+  "author": {
+    "name": "Thomas Torp"
+  },
+  "capabilities": {
+    "ups_status": {
+      "type": "string",
+      "title": {
+        "en": "Status",
+        "no": "Status"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability-icons/ups_status.svg"
+    },
+    "alarm_on_battery": {
+      "type": "boolean",
+      "title": {
+        "en": "On battery",
+        "no": "På batteri"
+      },
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability-icons/alarm_on_battery.svg"
+    },
+    "measure_load": {
+      "type": "number",
+      "title": {
+        "en": "Load",
+        "no": "Last"
+      },
+      "getable": true,
+      "setable": false,
+      "units": {
+        "en": "%"
+      },
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability-icons/measure_load.svg"
+    },
+    "measure_battery_runtime": {
+      "type": "number",
+      "title": {
+        "en": "Battery runtime",
+        "no": "Gjenværende driftstid"
+      },
+      "getable": true,
+      "setable": false,
+      "units": {
+        "en": "min"
+      },
+      "insights": true,
+      "uiComponent": "sensor",
+      "decimals": 1,
+      "icon": "/assets/capability-icons/measure_battery_runtime.svg"
+    },
+    "measure_power_factor": {
+      "type": "number",
+      "title": {
+        "en": "Power factor",
+        "no": "Effektfaktor"
+      },
+      "getable": true,
+      "setable": false,
+      "units": {
+        "en": ""
+      },
+      "insights": true,
+      "uiComponent": "sensor",
+      "decimals": 2,
+      "icon": "/assets/capability-icons/measure_power_factor.svg"
+    },
+    "measure_efficiency": {
+      "type": "number",
+      "title": {
+        "en": "Efficiency",
+        "no": "Virkningsgrad"
+      },
+      "getable": true,
+      "setable": false,
+      "units": {
+        "en": "%"
+      },
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability-icons/measure_efficiency.svg"
+    },
+    "measure_battery_voltage": {
+      "type": "number",
+      "title": {
+        "en": "Battery voltage",
+        "no": "Batterispenning"
+      },
+      "getable": true,
+      "setable": false,
+      "units": {
+        "en": "V"
+      },
+      "insights": true,
+      "uiComponent": "sensor",
+      "decimals": 1,
+      "icon": "/assets/capability-icons/measure_battery_voltage.svg"
+    },
+    "outlet_1": {
+      "type": "boolean",
+      "title": {
+        "en": "PowerShare outlet 1",
+        "no": "PowerShare-uttak 1"
+      },
+      "getable": true,
+      "setable": true,
+      "insights": true,
+      "uiComponent": "toggle",
+      "icon": "/assets/capability-icons/outlet_1.svg"
+    },
+    "outlet_2": {
+      "type": "boolean",
+      "title": {
+        "en": "PowerShare outlet 2",
+        "no": "PowerShare-uttak 2"
+      },
+      "getable": true,
+      "setable": true,
+      "insights": true,
+      "uiComponent": "toggle",
+      "icon": "/assets/capability-icons/outlet_2.svg"
+    }
+  },
+  "drivers": [
+    {
+      "id": "ups",
+      "name": {
+        "en": "UPS",
+        "no": "UPS"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "alarm_on_battery",
+        "ups_status",
+        "measure_battery",
+        "measure_battery_runtime",
+        "measure_load",
+        "measure_power",
+        "measure_voltage.input",
+        "measure_voltage.output",
+        "measure_current.input",
+        "measure_current.output",
+        "measure_frequency.input",
+        "measure_frequency.output",
+        "measure_power_factor",
+        "measure_battery_voltage",
+        "measure_efficiency",
+        "measure_temperature",
+        "outlet_1",
+        "outlet_2"
+      ],
+      "capabilitiesOptions": {
+        "measure_voltage.input": {
+          "title": {
+            "en": "Voltage in",
+            "no": "Spenning inn"
+          },
+          "insights": true,
+          "decimals": 1
+        },
+        "measure_voltage.output": {
+          "title": {
+            "en": "Voltage out",
+            "no": "Spenning ut"
+          },
+          "insights": true,
+          "decimals": 1
+        },
+        "measure_current.input": {
+          "title": {
+            "en": "Current in",
+            "no": "Strøm inn"
+          },
+          "insights": true,
+          "decimals": 2
+        },
+        "measure_current.output": {
+          "title": {
+            "en": "Current out",
+            "no": "Strøm ut"
+          },
+          "insights": true,
+          "decimals": 2
+        },
+        "measure_frequency.input": {
+          "title": {
+            "en": "Frequency in",
+            "no": "Frekvens inn"
+          },
+          "insights": true,
+          "decimals": 1
+        },
+        "measure_frequency.output": {
+          "title": {
+            "en": "Frequency out",
+            "no": "Frekvens ut"
+          },
+          "insights": true,
+          "decimals": 1
+        },
+        "measure_temperature": {
+          "title": {
+            "en": "Battery temperature",
+            "no": "Batteritemperatur"
+          },
+          "insights": true
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/ups/assets/images/small.png",
+        "large": "/drivers/ups/assets/images/large.png",
+        "xlarge": "/drivers/ups/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "start"
+        }
+      ],
+      "settings": [
+        {
+          "id": "host",
+          "type": "text",
+          "label": {
+            "en": "NUT server address",
+            "no": "Adresse til NUT-server"
+          },
+          "value": "",
+          "hint": {
+            "en": "IP of the machine running upsd.",
+            "no": "IP-en til maskinen som kjører upsd."
+          }
+        },
+        {
+          "id": "port",
+          "type": "number",
+          "label": {
+            "en": "Port",
+            "no": "Port"
+          },
+          "value": 3493,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "id": "username",
+          "type": "text",
+          "label": {
+            "en": "Username",
+            "no": "Brukernavn"
+          },
+          "value": "monuser",
+          "hint": {
+            "en": "Synology's built-in NUT account is monuser.",
+            "no": "Synologys innebygde NUT-konto heter monuser."
+          }
+        },
+        {
+          "id": "password",
+          "type": "password",
+          "label": {
+            "en": "Password",
+            "no": "Passord"
+          },
+          "value": "secret"
+        },
+        {
+          "id": "poll_interval",
+          "type": "number",
+          "label": {
+            "en": "Polling interval (s)",
+            "no": "Pollingintervall (s)"
+          },
+          "value": 30,
+          "min": 5,
+          "max": 3600,
+          "hint": {
+            "en": "On-battery is detected at this interval.",
+            "no": "Batterimodus oppdages med dette intervallet."
+          }
+        },
+        {
+          "id": "allow_outlet_control",
+          "type": "checkbox",
+          "label": {
+            "en": "Enable outlet switching",
+            "no": "Tillat bryting av uttak"
+          },
+          "value": false,
+          "hint": {
+            "en": "Off by default: switching an outlet cuts power to whatever is plugged into it. Requires a NUT account with command rights - Synology's monuser is read-only.",
+            "no": "Av som standard: å bryte et uttak kutter strømmen til det som står i det. Krever en NUT-konto med kommandorettigheter - Synologys monuser har kun lesetilgang."
+          }
+        },
+        {
+          "id": "ups_name",
+          "type": "text",
+          "label": {
+            "en": "UPS name on the server",
+            "no": "UPS-navn på serveren"
+          },
+          "value": "ups",
+          "hint": {
+            "en": "Synology names it 'ups'.",
+            "no": "Synology kaller den «ups»."
+          }
+        }
+      ],
+      "energy": {
+        "batteries": [
+          "OTHER"
+        ]
+      }
+    }
+  ],
+  "flow": {
+    "triggers": [
+      {
+        "id": "on_battery",
+        "title": {
+          "en": "The UPS switched to battery",
+          "no": "UPS-en gikk over på batteri"
+        },
+        "hint": {
+          "en": "Fires the moment mains power is lost.",
+          "no": "Utløses i det øyeblikket nettstrømmen forsvinner."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ups"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "runtime",
+            "type": "number",
+            "title": {
+              "en": "Runtime left (min)",
+              "no": "Driftstid igjen (min)"
+            }
+          },
+          {
+            "name": "battery",
+            "type": "number",
+            "title": {
+              "en": "Battery (%)",
+              "no": "Batteri (%)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "on_line",
+        "title": {
+          "en": "The UPS returned to mains",
+          "no": "UPS-en er tilbake på nettstrøm"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ups"
+          }
+        ]
+      },
+      {
+        "id": "status_changed",
+        "title": {
+          "en": "UPS status changed",
+          "no": "UPS-status ble endret"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ups"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "status",
+            "type": "string",
+            "title": {
+              "en": "Status",
+              "no": "Status"
+            }
+          }
+        ]
+      },
+      {
+        "id": "replace_battery",
+        "title": {
+          "en": "The UPS asks for a new battery",
+          "no": "UPS-en ber om nytt batteri"
+        },
+        "hint": {
+          "en": "The UPS reports the RB flag - the battery no longer holds its rated charge.",
+          "no": "UPS-en melder RB-flagget - batteriet holder ikke lenger oppgitt kapasitet."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ups"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "is_on_battery",
+        "title": {
+          "en": "The UPS !{{is|is not}} on battery",
+          "no": "UPS-en !{{går|går ikke}} på batteri"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ups"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "set_outlet",
+        "title": {
+          "en": "Turn a PowerShare outlet on or off",
+          "no": "Slå et PowerShare-uttak på eller av"
+        },
+        "hint": {
+          "en": "Cuts or restores power to that outlet. Requires outlet switching to be enabled in the device settings, and a NUT account with command rights.",
+          "no": "Kutter eller gjenoppretter strømmen til uttaket. Krever at bryting er slått på i enhetsinnstillingene, og en NUT-konto med kommandorettigheter."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=ups"
+          },
+          {
+            "name": "outlet",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "1",
+                "title": {
+                  "en": "1",
+                  "no": "1"
+                }
+              },
+              {
+                "id": "2",
+                "title": {
+                  "en": "2",
+                  "no": "2"
+                }
+              }
+            ]
+          },
+          {
+            "name": "state",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "on",
+                "title": {
+                  "en": "on",
+                  "no": "på"
+                }
+              },
+              {
+                "id": "off",
+                "title": {
+                  "en": "off",
+                  "no": "av"
+                }
+              }
+            ]
+          }
+        ],
+        "titleFormatted": {
+          "en": "Turn PowerShare outlet [[outlet]] [[state]]",
+          "no": "Slå PowerShare-uttak [[outlet]] [[state]]"
+        }
+      }
+    ]
+  },
+  "contributors": {
+    "developers": [
+      {
+        "name": "Thomas Torp"
+      }
+    ],
+    "translators": [
+      {
+        "name": "Thomas Torp"
+      }
+    ]
+  },
+  "support": "https://github.com/torp93/homey-nut-ups/issues",
+  "source": "https://github.com/torp93/homey-nut-ups",
+  "bugs": {
+    "url": "https://github.com/torp93/homey-nut-ups/issues"
+  },
+  "permissions": [],
+  "contributing": {
+    "donate": {
+      "paypal": {
+        "username": "torpthomas"
+      },
+      "githubSponsors": {
+        "username": "torp93"
+      }
+    }
+  },
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  }
+}

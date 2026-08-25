@@ -1,0 +1,17 @@
+{
+  "pair": {
+    "host": "Adresse til NUT-server",
+    "port": "Port",
+    "username": "Brukernavn",
+    "password": "Passord",
+    "connect": "Koble til",
+    "missing_host": "Skriv inn adressen til NUT-serveren.",
+    "no_ups": "Serveren meldte ingen UPS.",
+    "synology_hint": "På Synology: slå på «Network UPS server» under Maskinvare og strøm → UPS, og legg Homeys IP i tillatelseslisten. Den innebygde kontoen er monuser / secret."
+  },
+  "error": {
+    "outlet_disabled": "Bryting av uttak er avslått. Slå det på i enhetsinnstillingene først — det kutter strømmen til det som står i uttaket.",
+    "access_denied": "NUT-kontoen har kun lesetilgang. Synologys monuser kan ikke kjøre kommandoer; det kreves en konto på serveren med kommandorettigheter.",
+    "nut_code": "UPS-serveren svarte: {{code}}"
+  }
+}

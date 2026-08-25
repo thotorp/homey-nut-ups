@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- Bevisst et annet motiv enn appikonet: samme app viser begge samtidig
+       i enhetslista, og to like ikoner gjor lista uleselig. -->
+  <path fill="#000000" fill-rule="evenodd" d="M59.0,11.8 L35.6,44.8 L49.4,44.8 L42.2,68.2 L64.4,35.2 L50.6,35.2 Z M32,84 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0 Z M56,84 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0 Z"/>
+</svg>

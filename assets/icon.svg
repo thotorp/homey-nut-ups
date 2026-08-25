@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- Homey rendrer appikonet som en maske: fargen kommer fra brandColor,
+       og bare formen betyr noe. Derfor en enkelt bane med fill-rule evenodd -
+       lynet og uttakene er ekte hull, ikke hvite flater oppa. -->
+  <path fill="#000000" fill-rule="evenodd" d="M34,10 h32 a10,10 0 0 1 10,10 v60 a10,10 0 0 1 -10,10 h-32 a10,10 0 0 1 -10,-10 v-60 a10,10 0 0 1 10,-10 Z M56.0,24.2 L40.4,46.2 L49.6,46.2 L44.8,61.8 L59.6,39.8 L50.4,39.8 Z M39,71 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z M53,71 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z"/>
+</svg>

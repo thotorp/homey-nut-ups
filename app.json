@@ -556,10 +556,10 @@
       }
     ]
   },
-  "support": "https://github.com/torp93/homey-nut-ups/issues",
-  "source": "https://github.com/torp93/homey-nut-ups",
+  "support": "https://github.com/thotorp/homey-nut-ups/issues",
+  "source": "https://github.com/thotorp/homey-nut-ups",
   "bugs": {
-    "url": "https://github.com/torp93/homey-nut-ups/issues"
+    "url": "https://github.com/thotorp/homey-nut-ups/issues"
   },
   "permissions": [],
   "contributing": {
@@ -568,7 +568,7 @@
         "username": "torpthomas"
       },
       "githubSponsors": {
-        "username": "torp93"
+        "username": "thotorp"
       }
     }
   },

@@ -128,7 +128,7 @@ const flate = (c) => () => c;
 const stigning = (px, py, w, h) => blandt(MERKE, [0x0e, 0x3d, 0x66], py / h);
 
 // -------------------------------------------------------------- kjoring
-const R = __dirname;
+const R = path.join(__dirname, '..');
 const jobber = [
   ['assets/images/small.png',            250,  175, motivUps(stigning)],
   ['assets/images/large.png',            500,  350, motivUps(stigning)],

@@ -5,10 +5,10 @@ const { NutClient, DEFAULT_PORT } = require('../../lib/nut-client');
 
 class UpsDriver extends Homey.Driver {
   async onPair(session) {
-    // Egen visning framfor login_credentials: malen har bare brukernavn og
-    // passord, og en NUT-server trenger ogsa adresse og port. Visningen
-    // oppretter enheten selv med Homey.createDevice, sa vi unngar
-    // list_devices-malen - den lar seg ikke drive fra en egen visning.
+    // A custom view instead of login_credentials: that template only has username
+    // and password, and a NUT server also needs address and port. The view
+    // creates the device itself with Homey.createDevice, so we avoid the
+    // list_devices template, which cannot be driven from a custom view.
     session.setHandler('probe', async (input) => {
       const konto = {
         host: String(input.host || '').trim(),

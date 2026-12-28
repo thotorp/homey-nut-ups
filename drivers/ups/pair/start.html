@@ -1,9 +1,9 @@
 <!--
-  Egen paringsvisning. Homey injiserer homey.js selv - den skal ikke legges
-  inn her, og det finnes ingen onHomeyReady a vente pa.
+  Custom pairing view. Homey injects homey.js itself: it must not be included
+  here, and there is no onHomeyReady to wait for.
 
-  Alt er pakket i en IIFE fordi paringsvisninger deler JavaScript-skop:
-  et toppnivas const med samme navn i to visninger dreper begge stille.
+  Everything is wrapped in an IIFE because pairing views share JavaScript scope:
+  a top-level const with the same name in two views kills both silently.
 -->
 <style>
   .felt { margin-bottom: 12px; }
@@ -58,7 +58,7 @@
           knapp.disabled = false;
           return;
         }
-        // Legger til alle UPS-er serveren kjenner. De fleste har en.
+        // Adds every UPS the server knows about. Most have one.
         var kjede = Promise.resolve();
         enheter.forEach(function (e) {
           kjede = kjede.then(function () { return Homey.createDevice(e); });

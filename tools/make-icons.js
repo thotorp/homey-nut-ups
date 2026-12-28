@@ -1,8 +1,8 @@
 'use strict';
 
-// Tegner appens ikoner uten eksterne avhengigheter. Formene defineres som
-// avstandsfunksjoner og samples 4x4 per piksel - det gir myke kanter uten
-// et rasteriseringsbibliotek, og zlib til PNG ligger i Node.
+// Draws the app icons without external dependencies. The shapes are defined as
+// distance functions and sampled 4x4 per pixel, which gives soft edges without
+// a rasterisation library, and zlib for PNG ships with Node.
 //
 //   App:     250x175, 500x350, 1000x700
 //   Driver:   75x75,  500x500, 1000x1000
@@ -47,7 +47,7 @@ function encodePng(w, h, rgb) {
   ]);
 }
 
-// -------------------------------------------------------------- geometri
+// -------------------------------------------------------------- geometry
 const blandt = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
 
 function rundetRekt(x, y, w, h, r) {
@@ -58,7 +58,7 @@ function rundetRekt(x, y, w, h, r) {
   };
 }
 
-// Lynsymbolet som en polygon; punktet ligger inne hvis strale-kryssingene er odde.
+// The lightning symbol as a polygon; the point is inside if the ray crossings are odd.
 function polygon(pts) {
   return (px, py) => {
     let inne = false;
@@ -71,15 +71,15 @@ function polygon(pts) {
 }
 
 function lyn(cx, cy, s) {
-  // Klassisk sikksakk, tegnet rundt sentrum og skalert med s.
-  // Symmetrisk om sentrum: overre halvdel speiles i den nedre, sa bolten
-  // ikke ser ut til a helle. Midtbandet ligger pa +-0.14 av hoyden.
+  // Classic zigzag, drawn around the centre and scaled by s.
+  // Symmetric about the centre: the upper half is mirrored in the lower, so the
+  // bolt does not appear to lean. The middle band sits at +-0.14 of the height.
   const p = [[0.30, -0.94], [-0.48, 0.16], [-0.02, 0.16], [-0.26, 0.94],
              [0.48, -0.16], [0.02, -0.16]];
   return polygon(p.map(([x, y]) => [cx + x * s, cy + y * s]));
 }
 
-// -------------------------------------------------------------- tegning
+// -------------------------------------------------------------- drawing
 function tegn(w, h, motiv) {
   const buf = Buffer.alloc(w * h * 3);
   const N = 4; // supersampling
@@ -99,7 +99,7 @@ function tegn(w, h, motiv) {
   return buf;
 }
 
-/** UPS-en: kabinett med lynsymbol og to uttaksprikker. */
+/** The UPS: a cabinet with a lightning symbol and two outlet dots. */
 function motivUps(bakgrunn) {
   return (px, py, w, h) => {
     const k = Math.min(w, h);
@@ -112,10 +112,10 @@ function motivUps(bakgrunn) {
     const kant = Math.max(0, Math.min(1, 1 - kabinett));
     let farge = blandt(bakgrunn(px, py, w, h), LYS, kant);
 
-    // Lynet skjaerer gjennom kabinettet i merkefargen.
+    // The bolt cuts through the cabinet in the brand colour.
     if (lyn(w / 2, h / 2 - k * 0.07, k * 0.215)(px, py) < 0) farge = MERKE;
 
-    // To uttak nederst - det som skiller en UPS fra et batteri.
+    // Two outlets at the bottom: what sets a UPS apart from a battery.
     for (const dx of [-0.09, 0.09]) {
       const d = Math.hypot(px - (w / 2 + k * dx), py - (h / 2 + k * 0.225)) - k * 0.028;
       if (d < 0) farge = MERKE;
@@ -127,7 +127,7 @@ function motivUps(bakgrunn) {
 const flate = (c) => () => c;
 const stigning = (px, py, w, h) => blandt(MERKE, [0x0e, 0x3d, 0x66], py / h);
 
-// -------------------------------------------------------------- kjoring
+// -------------------------------------------------------------- run
 const R = path.join(__dirname, '..');
 const jobber = [
   ['assets/images/small.png',            250,  175, motivUps(stigning)],

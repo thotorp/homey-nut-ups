@@ -4,15 +4,15 @@ const Homey = require('homey');
 const { NutClient, NutError, DEFAULT_PORT } = require('../../lib/nut-client');
 const { mapVariables, parseStatus } = require('../../lib/ups-mapping');
 
-// Hvor mange pollinger pa rad som ma feile for enheten merkes utilgjengelig.
-// En enkelt bom er som regel et nettverkshikk, og en enhet som blafrer mellom
-// tilgjengelig og ikke gjor flows som reagerer pa den ubrukelige.
+// How many polls in a row must fail before the device is marked unavailable.
+// A single miss is usually a network hiccup, and a device that flickers between
+// available and not makes flows that react to it useless.
 const FEIL_FOR_UTILGJENGELIG = 3;
 
-// Malinger som varierer mellom modeller. NUT eksponerer bare det driveren
-// faktisk far ut av UPS-en, sa en Eaton 5P mangler batteritemperatur mens en
-// storre modell har den. Rekkefolgen her bestemmer ingenting - den styres av
-// drivers[].capabilities i app.json.
+// Measurements that vary between models. NUT only exposes what the driver
+// actually gets out of the UPS, so an Eaton 5P lacks battery temperature while a
+// larger model has it. The order here decides nothing: that is controlled by
+// drivers[].capabilities in app.json.
 const VALGFRIE = [
   'measure_temperature', 'measure_efficiency', 'measure_power_factor',
   'measure_battery_voltage', 'measure_battery_runtime',
@@ -25,14 +25,14 @@ const VALGFRIE = [
 class UpsDevice extends Homey.Device {
   async onInit() {
     this.feil = 0;
-    // Forrige tilstand, slik at kortene utloses pa overganger og ikke pa
-    // hver eneste poll. null betyr "vet ikke enna" - forste poll etter en
-    // omstart skal ikke melde et strombrudd som ikke har skjedd.
+    // Previous state, so that the cards fire on transitions and not on every
+    // single poll. null means "do not know yet": the first poll after a restart
+    // should not report a power outage that has not happened.
     this.forrige = { paBatteri: null, status: null, byttBatteri: null };
 
-    // Uttakene er brytere bare hvis brukeren har sagt ja. Ellers er de
-    // lesbare statusverdier - a kutte strommen til noe er ikke noe en app
-    // skal invitere til ved et uhell.
+    // The outlets are switches only if the user has said yes. Otherwise they are
+    // readable status values: cutting the power to something is not something an
+    // app should invite you to do by accident.
     this.registerCapabilityListener('outlet_1', (v) => this.settOttak(1, v));
     this.registerCapabilityListener('outlet_2', (v) => this.settOttak(2, v));
 
@@ -67,10 +67,10 @@ class UpsDevice extends Homey.Device {
   }
 
   /**
-   * Apner en forbindelse per poll framfor a holde en apen.
-   * upsd kutter inaktive okter, og en gjenbrukt sokkel som serveren allerede
-   * har lukket feiler pa en mate som er vanskelig a skille fra at UPS-en er
-   * borte. En ny tilkobling koster ~100 ms og er alltid entydig.
+   * Opens a connection per poll instead of keeping one open.
+   * upsd cuts idle sessions, and a reused socket that the server has already
+   * closed fails in a way that is hard to tell apart from the UPS being
+   * gone. A new connection costs ~100 ms and is always unambiguous.
    */
   async _medKlient(arbeid) {
     const { host, port, username, password, upsName } = this._innstillinger();
@@ -93,12 +93,12 @@ class UpsDevice extends Homey.Device {
       for (const [cap, verdi] of Object.entries(verdier)) {
         if (!this.hasCapability(cap)) continue;
         await this.setCapabilityValue(cap, verdi).catch((e) =>
-          this.error(`Kunne ikke sette ${cap}:`, e.message));
+          this.error(`Could not set ${cap}:`, e.message));
       }
 
-      // Kapabiliteter UPS-en ikke rapporterer fjernes helt. En Eaton 5P
-      // melder ingen batteritemperatur og en liten APC har ingen uttak -
-      // en rute som star tom med en strek er verre enn ingen rute.
+      // Capabilities the UPS does not report are removed entirely. An Eaton 5P
+      // reports no battery temperature and a small APC has no outlets:
+      // a tile that sits empty with a dash is worse than no tile.
       await this._ryddKapabiliteter(verdier);
 
       await this._utlosKort(vars, verdier);
@@ -107,7 +107,7 @@ class UpsDevice extends Homey.Device {
       if (!this.getAvailable()) await this.setAvailable();
     } catch (err) {
       this.feil += 1;
-      this.error(`Poll feilet (${this.feil}):`, err.message);
+      this.error(`Poll failed (${this.feil}):`, err.message);
       if (this.feil >= FEIL_FOR_UTILGJENGELIG && this.getAvailable()) {
         const grunn = err instanceof NutError && err.code
           ? this.homey.__('error.nut_code', { code: err.code })
@@ -131,19 +131,19 @@ class UpsDevice extends Homey.Device {
             battery: Number(verdier.measure_battery) || 0,
           }
         : {};
-      await kort.trigger(this, tokens).catch((e) => this.error('Trigger feilet:', e.message));
+      await kort.trigger(this, tokens).catch((e) => this.error('Trigger failed:', e.message));
     }
     this.forrige.paBatteri = paBatteri;
 
     if (this.forrige.status !== null && status !== this.forrige.status) {
       await app.trigger.statusChanged.trigger(this, { status })
-        .catch((e) => this.error('Trigger feilet:', e.message));
+        .catch((e) => this.error('Trigger failed:', e.message));
     }
     this.forrige.status = status;
 
     if (this.forrige.byttBatteri === false && flagg.replaceBattery) {
       await app.trigger.replaceBattery.trigger(this, {})
-        .catch((e) => this.error('Trigger feilet:', e.message));
+        .catch((e) => this.error('Trigger failed:', e.message));
     }
     this.forrige.byttBatteri = flagg.replaceBattery;
   }
@@ -153,18 +153,18 @@ class UpsDevice extends Homey.Device {
       const finnes = cap in verdier;
       if (!finnes && this.hasCapability(cap)) {
         await this.removeCapability(cap).catch(() => {});
-        // Insights-loggen folger ikke med kapabiliteten ut. Den ma ryddes
-        // manuelt med `homey api insights delete-log` om den plager deg.
-        this.log(`Fjernet ${cap} - UPS-en rapporterer den ikke`);
+        // The Insights log does not go away with the capability. It has to be
+        // cleaned up manually with `homey api insights delete-log` if it bothers you.
+        this.log(`Removed ${cap}: the UPS does not report it`);
       }
       if (finnes && !this.hasCapability(cap)) {
         await this.addCapability(cap).catch(() => {});
-        this.log(`La til ${cap}`);
+        this.log(`Added ${cap}`);
       }
     }
   }
 
-  /** Kalles bade fra kapabilitetslytteren og fra flowkortet. */
+  /** Called both from the capability listener and from the flow card. */
   async settOttak(nummer, pa) {
     const { uttakTillatt } = this._innstillinger();
     if (!uttakTillatt) {
@@ -175,8 +175,8 @@ class UpsDevice extends Homey.Device {
       await this._medKlient((k, navn) => k.runCommand(navn, kommando));
     } catch (err) {
       if (err instanceof NutError && err.code === 'ACCESS-DENIED') {
-        // Synologys monuser har kun leserettigheter. Feilmeldingen ma si
-        // hvorfor, ellers ser det ut som appen er odelagt.
+        // Synology's monuser has read access only. The error message has to say
+        // why, otherwise it looks as if the app is broken.
         throw new Error(this.homey.__('error.access_denied'));
       }
       throw err;
@@ -184,7 +184,7 @@ class UpsDevice extends Homey.Device {
   }
 
   async onSettings({ changedKeys }) {
-    // Adresse, port, innlogging og intervall krever ny polling-syklus.
+    // Address, port, login and interval require a new polling cycle.
     if (changedKeys.some((k) => k !== 'allow_outlet_control')) {
       this.homey.setTimeout(() => this._startPolling().catch((e) => this.error(e)), 500);
     }

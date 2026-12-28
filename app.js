@@ -4,8 +4,8 @@ const Homey = require('homey');
 
 class NutUpsApp extends Homey.App {
   async onInit() {
-    // Kortene hentes en gang og deles: getDeviceTriggerCard er billig, men
-    // enhetene skal ikke matte kjenne til navnene sine spredt utover.
+    // The cards are fetched once and shared: getDeviceTriggerCard is cheap, but
+    // the devices should not have to know their names scattered around.
     this.trigger = {
       onBattery: this.homey.flow.getDeviceTriggerCard('on_battery'),
       onLine: this.homey.flow.getDeviceTriggerCard('on_line'),
@@ -19,7 +19,7 @@ class NutUpsApp extends Homey.App {
     this.homey.flow.getActionCard('set_outlet')
       .registerRunListener(async (args) => args.device.settOttak(Number(args.outlet), args.state === 'on'));
 
-    this.log('UPS (NUT) startet');
+    this.log('UPS (NUT) started');
   }
 }
 

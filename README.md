@@ -62,10 +62,10 @@ accounts, including Synology's `monuser`, cannot run commands.
 ## Screenshots
 
 <p>
-  <a href="docs/screenshots/device.png"><img src="docs/screenshots/device.png" alt="Live readings from an Eaton 5P 1550" width="250"></a>
+  <a href="docs/screenshots/device.png"><img src="docs/screenshots/device.png" alt="UPS device in Homey" width="250"></a>
 </p>
 
-Live readings from an Eaton 5P 1550.
+The numbers are sample values.
 
 ## Flow cards
 

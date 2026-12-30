@@ -10,8 +10,8 @@ const { mapVariables, parseStatus } = require('../../lib/ups-mapping');
 const FEIL_FOR_UTILGJENGELIG = 3;
 
 // Measurements that vary between models. NUT only exposes what the driver
-// actually gets out of the UPS, so an Eaton 5P lacks battery temperature while a
-// larger model has it. The order here decides nothing: that is controlled by
+// actually gets out of the UPS, so some models lack battery temperature while
+// others have it. The order here decides nothing: that is controlled by
 // drivers[].capabilities in app.json.
 const VALGFRIE = [
   'measure_temperature', 'measure_efficiency', 'measure_power_factor',
@@ -96,8 +96,8 @@ class UpsDevice extends Homey.Device {
           this.error(`Could not set ${cap}:`, e.message));
       }
 
-      // Capabilities the UPS does not report are removed entirely. An Eaton 5P
-      // reports no battery temperature and a small APC has no outlets:
+      // Capabilities the UPS does not report are removed entirely. Many UPSes
+      // report no battery temperature and a small APC has no outlets:
       // a tile that sits empty with a dash is worse than no tile.
       await this._ryddKapabiliteter(verdier);
 

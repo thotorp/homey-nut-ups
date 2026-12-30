@@ -4,21 +4,21 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { mapVariables, parseStatus } = require('../lib/ups-mapping');
 
-test('reads an Eaton 5P in normal operation', () => {
+test('reads a line-interactive UPS in normal operation', () => {
   const ut = mapVariables({
-    'ups.status': 'OL', 'battery.charge': '100', 'battery.runtime': '2149',
-    'input.voltage': '232.0', 'output.voltage': '233.3', 'ups.load': '19',
-    'ups.realpower': '209', 'output.powerfactor': '0.72',
+    'ups.status': 'OL', 'battery.charge': '100', 'battery.runtime': '1574',
+    'input.voltage': '231.0', 'output.voltage': '231.4', 'ups.load': '34',
+    'ups.realpower': '262', 'output.powerfactor': '0.80',
   });
   assert.strictEqual(ut.measure_battery, 100);
-  assert.strictEqual(ut['measure_voltage.input'], 232);
+  assert.strictEqual(ut['measure_voltage.input'], 231);
   assert.strictEqual(ut.alarm_on_battery, false);
 });
 
 test('seconds are converted to minutes', () => {
-  // 2149 s is correct in NUT, but useless in a notification at three in the morning.
-  const ut = mapVariables({ 'battery.runtime': '2149', 'ups.status': 'OL' });
-  assert.strictEqual(ut.measure_battery_runtime, 35.8);
+  // 1574 s is correct in NUT, but useless in a notification.
+  const ut = mapVariables({ 'battery.runtime': '1574', 'ups.status': 'OL' });
+  assert.strictEqual(ut.measure_battery_runtime, 26.2);
 });
 
 test('OB triggers the battery alarm', () => {
